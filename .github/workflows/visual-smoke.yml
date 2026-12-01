@@ -1,0 +1,51 @@
+name: Visual smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sauce_user:
+        description: Swag Labs user. visual_user is the regression demo and is expected to fail.
+        type: choice
+        options:
+          - standard_user
+          - visual_user
+        default: standard_user
+
+jobs:
+  visual-smoke:
+    name: Visual smoke (${{ inputs.sauce_user || 'standard_user' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Same image (and amd64 architecture) as the local `npm run test:docker` and
+    # `npm run snapshots:update`. Keep the tag identical to @playwright/test in package.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    env:
+      SAUCE_USER: ${{ inputs.sauce_user || 'standard_user' }}
+      # Public Swag Labs demo password, kept out of the code: add it as a repository secret.
+      SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Baselines are never written here: they are produced locally with
+      # `npm run snapshots:update` and reviewed in the pull request.
+      - name: Run visual smoke tests
+        run: npx playwright test --grep @visual
+
+      - name: Upload report and diffs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-${{ inputs.sauce_user || 'standard_user' }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

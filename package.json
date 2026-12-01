@@ -1,0 +1,24 @@
+{
+  "name": "playwright-visual-smoke",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Visual smoke tests with Playwright toHaveScreenshot against Swag Labs (saucedemo.com).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:visual": "playwright test --grep @visual",
+    "test:docker": "docker run --rm --platform linux/amd64 --ipc=host -e SAUCE_USER -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.65.1-noble npx playwright test",
+    "snapshots:update": "docker run --rm --platform linux/amd64 --ipc=host -e SAUCE_USER=standard_user -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.65.1-noble npx playwright test --update-snapshots=changed",
+    "demo:regression": "docker run --rm --platform linux/amd64 --ipc=host -e SAUCE_USER=visual_user -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.65.1-noble npx playwright test --grep @visual --update-snapshots=none",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.7",
+    "dotenv": "18.0.10",
+    "typescript": "7.0.2"
+  }
+}

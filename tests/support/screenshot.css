@@ -1,0 +1,18 @@
+/*
+ * Injected only while toHaveScreenshot captures (expect.toHaveScreenshot.stylePath).
+ * Hides scrollbars and resets transitions. Dynamic content is NOT hidden here:
+ * that is done with the `mask` option so the masked area stays visible in the diff.
+ */
+*,
+*::before,
+*::after {
+  transition: none !important;
+}
+
+html {
+  scrollbar-width: none !important;
+}
+
+::-webkit-scrollbar {
+  display: none !important;
+}
