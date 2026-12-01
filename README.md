@@ -1,4 +1,4 @@
-# playwright-visual-smoke
+# Playwright Visual Test
 
 Visual smoke tests with Playwright's built-in `toHaveScreenshot`, run against
 [Swag Labs](https://www.saucedemo.com), the public test site Sauce Labs publishes for automation practice.
