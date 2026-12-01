@@ -3,7 +3,7 @@
 Visual smoke tests with Playwright's built-in `toHaveScreenshot`, run against
 [Swag Labs](https://www.saucedemo.com), the public test site Sauce Labs publishes for automation practice.
 
-This is the demo project for the article *"Tests Passed But the Page Was Broken: Visual Testing With Playwright"* (link coming soon).
+This is the demo project for the article *"Tests Passed But the Page Was Broken: Visual Testing With Playwright"*.
 The idea: put visual testing in the right place, not everywhere. One screenshot of a page whose data
 never changes is a fast smoke test that catches visual breakage dozens of functional assertions miss.
 
